@@ -28,12 +28,12 @@ interface Props {
   rows: CustomRow[];
 setRows: React.Dispatch<React.SetStateAction<CustomRow[]>>;
 }
-//https://maps.googleapis.com/maps/api/place/autocomplete/json?input=%5BLocation%5D&key=AIzaSyAPlwfUalccFj01u6Gz_Y4gDbEEuc-ywao
+// Google Places Autocomplete
 interface PlacePrediction {
   description: string;
   place_id: string;
 }
-const GOOGLE_API_KEY:string="AIzaSyAPlwfUalccFj01u6Gz_Y4gDbEEuc-ywao"
+const GOOGLE_API_KEY: string | undefined = process.env.REACT_APP_GOOGLE_API_KEY;
 const flag:boolean=true;
 let LAT:string='';
 let LONG:string='';
@@ -193,8 +193,7 @@ const fetchSuggestions = async (input: string) => {
 
     }else{
     try {
-        //
-        const apiKey: string = 'AIzaSyDHEr213qARbTv1YdIFeeRQaRvhYw8rbrY';
+        const apiKey: string = process.env.REACT_APP_GOOGLE_API_KEY || '';
         const GeocodeUrl: string = `https://maps.googleapis.com/maps/api/geocode/json?address=${street}+${city}+${state}&key=${apiKey}`;
         
         // Fetch latitude and longitude

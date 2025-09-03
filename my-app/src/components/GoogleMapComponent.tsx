@@ -104,8 +104,9 @@ const GoogleMapComponent = ({ coordinates }: Props) => {
 
       // Create and append the Google Maps API script
       const script = document.createElement("script");
+      const apiKey = process.env.REACT_APP_GOOGLE_API_KEY || '';
       script.src =
-        "https://maps.googleapis.com/maps/api/js?key=AIzaSyD-FYoQaP6txh9JpXSGu83c2lsdGshXKjE&callback=initMap"; // Replace with your actual API key
+        `https://maps.googleapis.com/maps/api/js?key=${apiKey}&callback=initMap`;
       script.async = true;
       script.defer = true;
       script.onload = () => {
