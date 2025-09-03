@@ -1,0 +1,60 @@
+.form{
+  border:"1px solid red" !important;display:"flex";justify-content:"center";
+}
+.rotated {
+  display: inline-block; /* Allows rotation */
+  font-size: 40px; /* Adjust size as needed */
+  transition: transform 0.2s; /* Smooth transition on hover */
+  cursor:pointer;
+  display: inline-block;
+  position: relative;
+  bottom: 10px;
+}
+
+.slide-enter {
+  transform: translateX(100%);
+  opacity: 0;
+}
+
+.slide-enter-active {
+  transform: translateX(0);
+  opacity: 1;
+  transition: transform 500ms ease-in-out, opacity 500ms ease-in-out;
+}
+
+.slide-exit {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.slide-exit-active {
+  transform: translateX(100%);
+  opacity: 0;
+  transition: transform 500ms ease-in-out, opacity 500ms ease-in-out;
+}
+
+
+/* Break the column headings into two lines on mobile devices */
+@media (max-width: 576px) {
+  /* Break 'Temp.High' and 'Temp.Low' into two lines */
+  .temp-high {
+    white-space: normal; /* Allow the text to break into multiple lines */
+    line-height: 1.1; /* Adjust line height if needed */
+  }
+
+  .temp-low {
+    white-space: normal; /* Allow the text to break into multiple lines */
+    line-height: 1.1; /* Adjust line height if needed */
+  }
+
+  /* Optional: Reduce font size for better readability on mobile */
+  table th, table td {
+    font-size: 12px; /* Slightly smaller font size for mobile */
+    padding: 4px 6px; /* Reduce padding to save space */
+  }
+
+  /* Optional: Add some spacing between the lines */
+  table th br {
+    line-height: 1.5; /* Increase space between the lines of the heading */
+  }
+}
