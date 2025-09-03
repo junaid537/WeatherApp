@@ -165,7 +165,8 @@ const fetchSuggestions = async (input: string) => {
     setState(ipinfoData.region);//http
     const response = await fetch(`/api/v2/tomorrow?lat=${LAT}&long=${LONG}`);
     if (!response.ok) {
-      console.log("Error fetching tomorrow API");
+      const errorBody = await response.text().catch(() => '');
+      console.error('Tomorrow API error', response.status, errorBody);
       setAlertShow(true);
       throw new Error('Network response from tomorrow API was not ok');
   }
@@ -212,7 +213,8 @@ const fetchSuggestions = async (input: string) => {
             const response = await fetch(`/api/v2/tomorrow?lat=${LAT}&long=${LONG}`);//http
 
             if (!response.ok) {
-                console.log("Error fetching tomorrow API");
+                const errorBody = await response.text().catch(() => '');
+                console.error('Tomorrow API error', response.status, errorBody);
                 setAlertShow(true);
                 throw new Error('Network response from tomorrow API was not ok');
             }
